@@ -5,18 +5,48 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
      
 <!-- Shared CSS -->
-    <link rel="stylesheet" href="CSS/global.css">
-    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="../CSS/global.css">
+    <link rel="stylesheet" href="../CSS/index.css">
 
 <!-- Individual Artwork CSS -->
-    <link rel="stylesheet" href="CSS/individualart.css">
+    <link rel="stylesheet" href="../CSS/individualart.css">
 
-    <script src="script/shared.js" defer></script>
+    <script src="../javascript/shared.js" defer></script>
 
     <title>The Eagle Fountain</title>
 
 </head>
 <body>
+    <header class="cm-header">
+        <a href="../index.html" class="cm-header__brand">
+            <img src="../assets/icons/bird 3.png" alt="Bird Street Art in Silkeborg - Home" class="cm-header__logo icon-light">
+            <img src="../assets/icons/bird 3-white.png" alt="" class="cm-header__logo icon-dark">
+            <span class="cm-header__title">Bird Street Art<br>in Silkeborg</span>
+        </a>
+        <nav class="cm-header__nav">
+            <ul>
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="../overallart.html">Artworks</a></li>
+                <li><a href="../maps.html">Interactive Map</a></li>
+            </ul>
+        </nav>
+        <div class="cm-header__buttons">
+            <button id="random-artwork-button" type="button" aria-label="Discover a random artwork">
+                <img src="../assets/icons/dice-light.png" alt="" class="cm-header__icon icon-light">
+                <img src="../assets/icons/dice-dark.png" alt="" class="cm-header__icon icon-dark">
+                <span class="dice-tooltip" aria-hidden="true">Discover a random artwork</span>
+            </button>
+            <button class="cm-header__language" type="button" aria-label="Language: English">
+                <img src="../assets/icons/globe.png" alt="" class="cm-header__icon icon-light">
+                <img src="../assets/icons/globe-white.png" alt="" class="cm-header__icon icon-dark">
+                <span>EN</span>
+            </button>
+            <button id="theme-switch-button" type="button" aria-label="Switch to dark mode">
+                <img src="../assets/icons/moon.png" alt="" class="cm-header__icon icon-light">
+                <img src="../assets/icons/sun.png" alt="" class="cm-header__icon icon-dark">
+            </button>
+        </div>
+    </header>
     <main class="individual-artwork">
         <div class="artwork-container">
             <details class="widget">

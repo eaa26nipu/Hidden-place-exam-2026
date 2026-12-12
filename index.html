@@ -30,7 +30,10 @@
         <a href="index.html" class="cm-header__brand">
             <img src="assets/icons/bird 3.png"
                  alt="Bird Street Art in Silkeborg - Home"
-                 class="cm-header__logo">
+                 class="cm-header__logo icon-light">
+            <img src="assets/icons/bird 3-white.png"
+                 alt=""
+                 class="cm-header__logo icon-dark">
             <span class="cm-header__title">Bird Street Art<br>in Silkeborg</span>
         </a>
 
@@ -40,7 +43,7 @@
             <ul>
                 <li><a href="index.html">Home</a></li>
                 <li><a href="overallart.html">Artworks</a></li>
-                <li><a href="map.html">Interactive Map</a></li>
+                <li><a href="maps.html">Interactive Map</a></li>
             </ul>
         </nav>
 
@@ -74,7 +77,10 @@
                     aria-label="Language: English">
                 <img src="assets/icons/globe.png"
                      alt=""
-                     class="cm-header__icon">
+                     class="cm-header__icon icon-light">
+                <img src="assets/icons/globe-white.png"
+                     alt=""
+                     class="cm-header__icon icon-dark">
                 <span>EN</span>
             </button>
 
@@ -193,7 +199,9 @@
     <!-- INTERACTIVE MAP                        -->
     <!-- ====================================== -->
 
-    <section class="map-section">
+    <a href="maps.html"
+       class="map-section"
+       aria-label="Explore the interactive map">
 
         <div class="map-preview">
 
@@ -201,7 +209,7 @@
                  alt="Map of Silkeborg"
                  class="map-image icon-light">
 
-            <img src="assets/icons/map-white.png"
+            <img src="assets/icons/map.png"
                  alt="Map of Silkeborg"
                  class="map-image icon-dark">
 
@@ -216,15 +224,13 @@
                 them in their real locations.
             </p>
 
-            <a href="map.html"
-               class="map-button"
-               aria-label="Explore the interactive map">
+            <span class="map-button" aria-hidden="true">
                 <img src="assets/icons/chevron-right-white.png" alt="">
-            </a>
+            </span>
 
         </div>
 
-    </section>
+    </a>
 
 </main>
 

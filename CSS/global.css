@@ -303,6 +303,10 @@ p {
     color: #000000;
 }
 
+:root.dark .cm-header__language span {
+    color: #FFFFFF;
+}
+
 
 /* ====================================== */
 /* LIGHT MODE ICONS - DEFAULT             */

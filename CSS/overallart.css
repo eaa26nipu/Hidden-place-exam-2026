@@ -1,0 +1,365 @@
+body.overallart-page {
+    min-height: 100vh;
+    background-color: #FFFFFF;
+}
+
+:root.dark body.overallart-page {
+    background-color: #456B71;
+}
+
+/* ====================================== */
+/* ARTWORK PAGE - COLOUR VARIABLES        */
+/* ====================================== */
+
+:root {
+    --artworks-page-background: var(--color-background);
+    --artwork-widget-background: var(--color-secondary);
+    --artwork-widget-text: var(--color-text);
+    --artwork-widget-border: var(--color-primary);
+}
+
+
+/* Dark mode */
+
+:root.dark {
+    --artworks-page-background: var(--color-primary);
+    --artwork-widget-background: var(--color-background);
+    --artwork-widget-text: var(--color-text);
+    --artwork-widget-border: #FFFFFF;
+}
+
+
+/* ====================================== */
+/* ARTWORK OVERVIEW PAGE                  */
+/* ====================================== */
+
+.artworks-page {
+    width: 100%;
+    min-height: calc(100vh - var(--header-height));
+
+    background-color: var(--artworks-page-background);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 72px 4.5%;
+}
+
+
+/* ====================================== */
+/* ARTWORK GRID                           */
+/* ====================================== */
+
+.artworks-grid {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 814px));
+
+    column-gap: 120px;
+    row-gap: 90px;
+
+    width: 100%;
+    max-width: 1748px;
+    justify-content: center;
+}
+
+
+/* ====================================== */
+/* INDIVIDUAL ARTWORK WIDGET              */
+/* ====================================== */
+
+.artwork-widget {
+    display: flex;
+    align-items: center;
+
+    position: relative;
+
+    min-width: 0;
+    width: 100%;
+    max-width: 814px;
+    height: 362px;
+    min-height: 0;
+
+    padding: 40px;
+    gap: 28px;
+
+    background-color: var(--artwork-widget-background);
+    color: var(--artwork-widget-text);
+
+    border-radius: var(--border-radius);
+
+    text-decoration: none;
+    cursor: pointer;
+
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+@media screen and (max-width: 1919px) {
+    .artworks-grid {
+        grid-template-columns: minmax(0, 814px);
+        justify-content: center;
+    }
+}
+
+
+/* ====================================== */
+/* ARTWORK IMAGE                          */
+/* ====================================== */
+
+.widget-image {
+    display: block;
+
+    width: 36%;
+    max-width: 270px;
+
+    aspect-ratio: 1 / 1;
+
+    object-fit: cover;
+
+    border: 3px solid var(--artwork-widget-border);
+    border-radius: var(--border-radius);
+
+    flex-shrink: 0;
+}
+
+
+/* ====================================== */
+/* ARTWORK INFORMATION                    */
+/* ====================================== */
+
+.widget-information {
+    display: flex;
+    flex-direction: column;
+
+    flex: 1;
+    min-width: 0;
+}
+
+
+/* Artwork name */
+
+.widget-information h2 {
+    font-family: var(--font-body);
+    font-size: clamp(24px, 2.3vw, 44px);
+    font-weight: var(--font-medium);
+
+    line-height: 1.2;
+}
+
+
+/* English artwork name */
+
+.widget-subtitle {
+    font-family: var(--font-body);
+    font-size: clamp(18px, 1.6vw, 30px);
+    font-weight: var(--font-regular);
+
+    margin-top: 4px;
+}
+
+
+/* ====================================== */
+/* HORIZONTAL DIVIDER                     */
+/* ====================================== */
+
+.widget-divider {
+    width: 100%;
+    height: 1px;
+
+    background-color: var(--artwork-widget-text);
+
+    opacity: 0.5;
+
+    margin: 32px 0 24px;
+}
+
+
+/* ====================================== */
+/* ARTIST INFORMATION                     */
+/* ====================================== */
+
+.widget-artist-label {
+    font-family: var(--font-body);
+    font-size: clamp(16px, 1.5vw, 28px);
+    font-weight: var(--font-regular);
+}
+
+
+.widget-artist-name {
+    font-family: var(--font-body);
+    font-size: clamp(22px, 2vw, 38px);
+    font-weight: var(--font-medium);
+
+    line-height: 1.3;
+}
+
+
+/* ====================================== */
+/* RIGHT ARROW                            */
+/* ====================================== */
+
+.widget-arrow {
+    display: block;
+
+    width: 24px;
+    height: 24px;
+
+    border-top: 5px solid currentColor;
+    border-right: 5px solid currentColor;
+
+    border-radius: 2px;
+
+    transform: rotate(45deg);
+
+    flex-shrink: 0;
+
+    transition: transform 0.3s ease,
+                color 0.3s ease;
+}
+
+
+/* ====================================== */
+/* HOVER EFFECT                           */
+/* ====================================== */
+
+.artwork-widget:hover {
+    transform: translateY(-4px);
+
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+
+.artwork-widget:hover .widget-arrow {
+    transform: translateX(5px) rotate(45deg);
+}
+
+
+/* Dark mode hover */
+
+:root.dark .artwork-widget:hover .widget-arrow {
+    color: var(--color-accent);
+}
+
+
+/* Keyboard accessibility */
+
+.artwork-widget:focus-visible {
+    outline: 3px solid var(--color-text);
+    outline-offset: 5px;
+}
+/* ====================================== */
+/* RESPONSIVE - PHONE                     */
+/* ====================================== */
+
+@media screen and (max-width: 767px) {
+
+    .artworks-page {
+        padding: 24px var(--page-padding);
+
+        align-items: flex-start;
+    }
+
+
+    /* One artwork per row */
+
+    .artworks-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+
+    /* Artwork widget */
+
+    .artwork-widget {
+        width: 100%;
+        height: auto;
+        min-height: 160px;
+
+        padding: 16px;
+        gap: 12px;
+    }
+
+
+    /* Artwork image */
+
+    .widget-image {
+        width: 30%;
+        max-width: 110px;
+
+        aspect-ratio: 1 / 1;
+
+        border-width: 2px;
+    }
+
+
+    /* Artwork title */
+
+    .widget-information h2 {
+        font-size: 18px;
+        line-height: 1.3;
+    }
+
+
+    /* English title */
+
+    .widget-subtitle {
+        font-size: 14px;
+        margin-top: 4px;
+    }
+
+
+    /* Divider */
+
+    .widget-divider {
+        margin: 12px 0 8px;
+    }
+
+
+    /* Artist information */
+
+    .widget-artist-label {
+        font-size: 13px;
+    }
+
+    .widget-artist-name {
+        font-size: 16px;
+    }
+
+
+    /* Arrow */
+
+    .widget-arrow {
+        width: 12px;
+        height: 12px;
+
+        border-width: 3px;
+    }
+}
+
+
+/* Disable hover movement on touchscreens */
+
+@media (hover: none) {
+
+    .artwork-widget:hover {
+        transform: none;
+        box-shadow: none;
+    }
+
+    .artwork-widget:hover .widget-arrow {
+        transform: rotate(45deg);
+    }
+}
+
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .artwork-widget,
+    .widget-arrow {
+        transition: none;
+    }
+}

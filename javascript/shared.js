@@ -1,38 +1,27 @@
 
 // Dark-light mode toggle
 
-const themeButton = document.querySelector("#theme");
-const themeIcon = document.querySelector("#theme-icon");
 const root = document.documentElement;
+const themeButton = document.querySelector("#theme-switch-button");
 
-// Function for changing the theme
 function setTheme(dark) {
-    if (dark) {
-        root.classList.add("dark");
-        themeIcon.src = document.body.dataset.prefix + "images/sun.svg";
-        themeButton.setAttribute("aria-label", "Switch to light mode");
-    } else {
-        root.classList.remove("dark");
-        themeIcon.src = document.body.dataset.prefix + "images/moon.svg";
-        themeButton.setAttribute("aria-label", "Switch to dark mode");
+    root.classList.toggle("dark", dark);
+
+    if (themeButton) {
+        themeButton.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
     }
 }
 
-// Load the previously selected theme
 setTheme(localStorage.getItem("theme") === "dark");
 
-// Change theme when clicking the button
-themeButton.addEventListener("click", function () {
-    const dark = !root.classList.contains("dark");
+if (themeButton) {
+    themeButton.addEventListener("click", function () {
+        const dark = !root.classList.contains("dark");
 
-    setTheme(dark);
-
-    if (dark) {
-        localStorage.setItem("theme", "dark");
-    } else {
-        localStorage.setItem("theme", "light");
-    }
-});
+        setTheme(dark);
+        localStorage.setItem("theme", dark ? "dark" : "light");
+    });
+}
 
 // Randomize artwork button
 let folderPath = "individual-artworks/";
