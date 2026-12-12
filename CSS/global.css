@@ -1,0 +1,556 @@
+@import url('https://fonts.googleapis.com/css2?family=Comfortaa:wght@300..700&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+
+/* ====================================== */
+/* VARIABLES - DESKTOP DEFAULT            */
+/* ====================================== */
+
+:root {
+
+    /* Light mode colour palette */
+    --color-background: #FFFFFF;
+    --color-primary: #234348;
+    --color-secondary: #F5ECD4;
+    --color-accent: #FBD455;
+    --color-text: #234348;
+
+    /* Typography */
+    --font-heading: "Comfortaa", sans-serif;
+    --font-body: "Inter", sans-serif;
+
+    /* Desktop font sizes */
+    --font-size-h1: 64px;
+    --font-size-h2: 24px;
+    --font-size-h3: 32px;
+    --font-size-h4: 44px;
+    --font-size-body: 18px;
+    --font-popup-h1: 16px;
+    --font-popup-b1: 10px;
+
+    /* Font weights */
+    --font-regular: 400;
+    --font-medium: 500;
+    --font-bold: 700;
+
+    /* Border radius */
+    --border-radius: 5px;
+
+    /* Layout */
+    --max-width: 1440px;
+    --max-width-desktop: 1920px;
+    --page-padding: 48px;
+    --gap: 24px;
+
+    /* Icons */
+    --icon-size: 28px;
+
+    /* Header */
+    --color-header: #F5ECD4;
+    --header-height: 90px;
+    --header-padding: 16px 48px;
+    --header-logo-size: 150px;
+    --header-nav-gap: 32px;
+    --header-button-gap: 64px;
+}
+
+
+/* ====================================== */
+/* DARK MODE                              */
+/* ====================================== */
+
+:root.dark {
+
+    /* Dark mode colour palette */
+    --color-background: #132E32;
+    --color-primary: #375153;
+    --color-secondary: #73C9C0;
+    --color-accent: #FBD455;
+    --color-text: #FFFFFF;
+
+    /* Dark mode header */
+    --color-header: #132E32;
+}
+
+
+/* ====================================== */
+/* VARIABLES - PHONE                      */
+/* ====================================== */
+
+@media screen and (max-width: 767px) {
+
+    :root {
+
+        /* Phone font sizes */
+        --font-size-h1: 32px;
+        --font-size-h2: 18px;
+        --font-size-h3: 24px;
+        --font-size-h4: 28px;
+        --font-size-body: 16px;
+        --font-popup-h1: 16px;
+        --font-popup-b1: 12px;
+
+        /* Phone layout */
+        --max-width: 100%;
+        --page-padding: 16px;
+        --gap: 12px;
+
+        /* Phone icons */
+        --icon-size: 24px;
+
+        /* Phone header */
+        --header-height: 90px;
+        --header-padding: 8px 16px;
+        --header-logo-size: 100px;
+        --header-nav-gap: 16px;
+        --header-button-gap: 8px;
+    }
+}
+
+
+/* ====================================== */
+/* CSS RESET                              */
+/* ====================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* ====================================== */
+/* GLOBAL STYLING                         */
+/* ====================================== */
+
+body {
+    width: 100%;
+    min-height: 100vh;
+    background-color: var(--color-background);
+    color: var(--color-text);
+    font-family: var(--font-body);
+    font-size: var(--font-size-body);
+    font-weight: var(--font-regular);
+    line-height: 1.5;
+}
+
+.container {
+    width: 100%;
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 var(--page-padding);
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font-family: var(--font-body);
+    cursor: pointer;
+}
+
+
+/* ====================================== */
+/* TYPOGRAPHY                             */
+/* ====================================== */
+
+h1, h2, h3, h4 {
+    font-family: var(--font-heading);
+    font-weight: var(--font-bold);
+}
+
+h1 {
+    font-size: var(--font-size-h1);
+}
+
+h2 {
+    font-size: var(--font-size-h2);
+}
+
+h3 {
+    font-size: var(--font-size-h3);
+}
+
+h4 {
+    font-size: var(--font-size-h4);
+}
+
+p {
+    font-size: var(--font-size-body);
+}
+
+
+/* ====================================== */
+/* HEADER                                 */
+/* ====================================== */
+
+.cm-header {
+    width: 100%;
+    height: var(--header-height);
+    background-color: var(--color-header);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--header-padding);
+    position: relative;
+}
+
+
+/* ====================================== */
+/* HEADER - LOGO                          */
+/* ====================================== */
+
+.cm-header__logo {
+    width: auto;
+    height: 70px;
+    max-width: var(--header-logo-size);
+    object-fit: contain;
+    display: block;
+}
+
+.cm-header__brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--color-text);
+    text-decoration: none;
+}
+
+.cm-header__title {
+    font-family: var(--font-heading);
+    font-size: var(--font-size-h3);
+    font-weight: var(--font-bold);
+    line-height: 1.1;
+}
+
+
+/* ====================================== */
+/* HEADER - NAVIGATION                    */
+/* ====================================== */
+
+.cm-header__nav ul {
+    display: flex;
+    align-items: center;
+    gap: var(--header-nav-gap);
+    list-style: none;
+}
+
+.cm-header__nav a {
+    color: var(--color-text);
+    font-family: var(--font-body);
+    font-size: var(--font-size-h2);
+    font-weight: var(--font-bold);
+    text-decoration: none;
+    padding: 200px;
+}
+
+.cm-header__nav a:hover {
+    text-decoration: underline;
+}
+
+
+/* ====================================== */
+/* HEADER - BUTTONS                       */
+/* ====================================== */
+
+.cm-header__buttons {
+    display: flex;
+    align-items: center;
+    gap: var(--header-button-gap);
+}
+
+.cm-header__buttons button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+    color: var(--color-text);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+/* ====================================== */
+/* HEADER - ICONS                         */
+/* ====================================== */
+
+.cm-header__icon {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+}
+
+#random-artwork-button .cm-header__icon {
+    width: 50px;
+    height: 40px;
+}
+
+.cm-header__language {
+    gap: 6px;
+}
+
+.cm-header__language span {
+    font-family: var(--font-body);
+    font-size: var(--font-size-body);
+    font-weight: var(--font-bold);
+    color: #000000;
+}
+
+
+/* ====================================== */
+/* LIGHT MODE ICONS - DEFAULT             */
+/* ====================================== */
+
+.icon-light {
+    display: block;
+}
+
+.icon-dark {
+    display: none;
+}
+
+
+/* ====================================== */
+/* DARK MODE ICONS                        */
+/* ====================================== */
+
+:root.dark .icon-light {
+    display: none;
+}
+
+:root.dark .icon-dark {
+    display: block;
+}
+/* ====================================== */
+/* RANDOM ARTWORK - HOVER TOOLTIP         */
+/* ====================================== */
+
+#random-artwork-button {
+    position: relative;
+}
+
+
+/* Tooltip box */
+
+.dice-tooltip {
+    position: absolute;
+
+    top: calc(100% + 15px);
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    padding: 14px 18px 20px;
+
+    background-color: var(--color-background);
+    color: var(--color-text);
+
+    font-family: var(--font-heading);
+    font-size: 14px;
+    font-weight: var(--font-bold);
+
+    white-space: nowrap;
+    border-radius: var(--border-radius);
+
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition: opacity 0.2s ease;
+
+    pointer-events: none;
+    z-index: 200;
+}
+
+
+/* Upward-pointing triangle */
+
+.dice-tooltip::before {
+    content: "";
+    position: absolute;
+
+    bottom: 100%;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    border-left: 12px solid transparent;
+    border-right: 12px solid transparent;
+    border-bottom: 12px solid var(--color-background);
+}
+
+
+/* Yellow decorative underline */
+
+.dice-tooltip::after {
+    content: "";
+    position: absolute;
+
+    bottom: 9px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: 75px;
+    height: 6px;
+
+    border-top: 3px solid var(--color-accent);
+    border-radius: 50%;
+}
+
+
+/* Show tooltip on hover and keyboard focus */
+
+#random-artwork-button:hover .dice-tooltip,
+#random-artwork-button:focus-visible .dice-tooltip {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* ====================================== */
+/* KEYBOARD ACCESSIBILITY                 */
+/* ====================================== */
+
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--color-text);
+    outline-offset: 4px;
+}
+
+
+/* ====================================== */
+/* READ MORE - DROPDOWN                   */
+/* ====================================== */
+
+.widget {
+    width: 100%;
+    margin-top: 16px;
+    background-color: transparent;
+    color: var(--color-text);
+}
+
+
+/* ====================================== */
+/* DROPDOWN SUMMARY                       */
+/* ====================================== */
+
+.widget-summary {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    width: 100%;
+    font-family: var(--font-body);
+    font-size: var(--font-size-body);
+    font-weight: var(--font-medium);
+    color: var(--color-text);
+    background-color: transparent;
+    cursor: pointer;
+    list-style: none;
+}
+
+/* Remove default browser arrow */
+
+.widget-summary::-webkit-details-marker {
+    display: none;
+}
+
+
+/* ====================================== */
+/* READ MORE / READ LESS                  */
+/* ====================================== */
+
+/* Default - closed */
+
+.widget .read-more {
+    display: inline;
+}
+
+.widget .read-less {
+    display: none;
+}
+
+/* Open dropdown */
+
+.widget[open] .read-more {
+    display: none;
+}
+
+.widget[open] .read-less {
+    display: inline;
+}
+
+
+/* ====================================== */
+/* DROPDOWN ARROW                         */
+/* ====================================== */
+
+.widget .arrow {
+    position: static;
+    display: grid;
+    width: 20px;
+    height: 20px;
+    place-items: center;
+    background-color: transparent;
+    color: var(--color-text);
+}
+
+.widget .arrow::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(45deg);
+    transition: transform 0.3s ease;
+}
+
+/* Rotate arrow when open */
+
+.widget[open] .arrow::before {
+    transform: rotate(225deg);
+}
+
+
+/* ====================================== */
+/* DROPDOWN CONTENT                       */
+/* ====================================== */
+
+.widget .dropdown-content {
+    padding-top: 16px;
+    background-color: transparent;
+    color: var(--color-text);
+    font-family: var(--font-body);
+    font-size: var(--font-size-body);
+    line-height: 1.6;
+}
+
+.dropdown-content p {
+    margin-bottom: 12px;
+}
+
+.dropdown-content h2 {
+    margin-bottom: 12px;
+}
+
+
+/* ====================================== */
+/* DROPDOWN HOVER AND ACCESSIBILITY       */
+/* ====================================== */
+
+.widget-summary:hover {
+    text-decoration: underline;
+}
+
+.widget-summary:focus-visible {
+    outline: 2px solid var(--color-text);
+    outline-offset: 4px;
+}

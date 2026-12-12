@@ -1,0 +1,129 @@
+/* ====================================== */
+/* READ MORE - DROPDOWN                   */
+/* ====================================== */
+
+.widget {
+    width: 100%;
+    margin-top: 16px;
+    background-color: transparent;
+    color: var(--color-text);
+}
+
+
+/* ====================================== */
+/* DROPDOWN SUMMARY                       */
+/* ====================================== */
+
+.widget-summary {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    width: fit-content;
+    margin-left: auto;
+    font-family: var(--font-body);
+    font-size: var(--font-size-body);
+    font-weight: var(--font-medium);
+    color: var(--color-text);
+    cursor: pointer;
+    list-style: none;
+    background-color: transparent;
+}
+
+/* Remove the default browser arrow */
+
+.widget-summary::-webkit-details-marker {
+    display: none;
+}
+
+
+/* ====================================== */
+/* READ MORE / READ LESS                  */
+/* ====================================== */
+
+/* Closed dropdown */
+
+.widget:not([open]) .read-more {
+    display: inline;
+}
+
+.widget:not([open]) .read-less {
+    display: none;
+}
+
+/* Open dropdown */
+
+.widget[open] .read-more {
+    display: none;
+}
+
+.widget[open] .read-less {
+    display: inline;
+}
+
+
+/* ====================================== */
+/* DROPDOWN ARROW                         */
+/* ====================================== */
+
+.widget .arrow {
+    display: grid;
+    width: 20px;
+    height: 20px;
+    place-items: center;
+    color: var(--color-text);
+    background-color: transparent;
+    position: static;
+}
+
+.widget .arrow::before {
+    content: "";
+    width: 10px;
+    height: 10px;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(45deg);
+    transition: transform 0.3s ease;
+}
+
+/* Rotate arrow when open */
+
+.widget[open] .arrow::before {
+    transform: rotate(225deg);
+}
+
+
+/* ====================================== */
+/* DROPDOWN CONTENT                       */
+/* ====================================== */
+
+.dropdown-content {
+    padding-top: 16px;
+    background-color: transparent;
+    color: var(--color-text);
+    font-family: var(--font-body);
+    font-size: var(--font-size-body);
+    line-height: 1.6;
+}
+
+.dropdown-content p {
+    margin-bottom: 12px;
+}
+
+.dropdown-content h2 {
+    margin-bottom: 12px;
+}
+
+
+/* ====================================== */
+/* HOVER AND ACCESSIBILITY                */
+/* ====================================== */
+
+.widget-summary:hover {
+    text-decoration: underline;
+}
+
+.widget-summary:focus-visible {
+    outline: 2px solid var(--color-text);
+    outline-offset: 4px;
+}

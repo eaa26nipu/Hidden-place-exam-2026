@@ -1,11 +1,233 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+
+   <!-- Shared CSS -->
+<link rel="stylesheet" href="CSS/global.css">
+
+<!-- Homepage CSS -->
+<link rel="stylesheet" href="CSS/index.css">
+
+<!-- Shared JavaScript -->
+<script src="javascript/shared.js" defer></script>
+
+    <title>Bird Street Art in Silkeborg</title>
 </head>
+
 <body>
-    
+
+    <!-- ====================================== -->
+    <!-- HEADER                                 -->
+    <!-- ====================================== -->
+
+    <header class="cm-header">
+
+        <!-- Logo -->
+
+        <a href="index.html" class="cm-header__brand">
+            <img src="assets/icons/bird 3.png"
+                 alt="Bird Street Art in Silkeborg - Home"
+                 class="cm-header__logo">
+            <span class="cm-header__title">Bird Street Art<br>in Silkeborg</span>
+        </a>
+
+        <!-- Navigation -->
+
+        <nav class="cm-header__nav">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="overallart.html">Artworks</a></li>
+                <li><a href="map.html">Interactive Map</a></li>
+            </ul>
+        </nav>
+
+        <!-- Header buttons -->
+
+        <div class="cm-header__buttons">
+
+            <!-- Random artwork -->
+
+            <button id="random-artwork-button"
+                    aria-label="Discover a random artwork">
+
+                <img src="assets/icons/dice-light.png"
+                     alt=""
+                     class="cm-header__icon icon-light">
+
+                <img src="assets/icons/dice-dark.png"
+                     alt=""
+                     class="cm-header__icon icon-dark">
+
+                <span class="dice-tooltip" aria-hidden="true">
+                    Discover a random artwork
+                </span>
+
+            </button>
+
+            <!-- Language -->
+
+            <button class="cm-header__language"
+                    type="button"
+                    aria-label="Language: English">
+                <img src="assets/icons/globe.png"
+                     alt=""
+                     class="cm-header__icon">
+                <span>EN</span>
+            </button>
+
+            <!-- Light and dark mode -->
+
+            <button id="theme-switch-button"
+                    aria-label="Switch to dark mode">
+
+                <img src="assets/icons/moon.png"
+                     alt=""
+                     class="cm-header__icon icon-light">
+
+                <img src="assets/icons/sun.png"
+                     alt=""
+                     class="cm-header__icon icon-dark">
+
+            </button>
+
+        </div>
+
+    </header>
+
+
+<main class="home-page">
+
+    <!-- ====================================== -->
+    <!-- HERO SECTION                           -->
+    <!-- ====================================== -->
+
+    <section class="hero-section">
+
+        <div class="hero-content">
+
+            <p class="hero-subtitle">
+                Hidden Places in Silkeborg
+            </p>
+
+            <h1 class="hero-title">
+                Discover Silkeborg's <br>
+                Bird Themed Street Art
+            </h1>
+
+            <p class="hero-description">
+                Explore four unique bird-themed artworks around
+                Silkeborg and learn the stories behind them.
+            </p>
+
+            <a href="overallart.html" class="explore-button">
+                Explore the Artworks →
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- ====================================== -->
+    <!-- FEATURED ARTWORKS                      -->
+    <!-- ====================================== -->
+
+    <section class="featured-section">
+
+        <h2>Featured Artworks</h2>
+
+        <div class="featured-artworks">
+
+            <!-- Eagle Fountain -->
+
+            <a href="individual-artworks/eagle.html"
+               class="artwork-card">
+
+                <img src="assets/pictures/eagle-picture.png"
+                     alt="Eagle Fountain in Silkeborg">
+
+            </a>
+
+
+            <!-- Osprey -->
+
+            <a href="individual-artworks/osprey.html"
+               class="artwork-card">
+
+                <img src="assets/pictures/osprey-picture.png"
+                     alt="Osprey sculpture">
+
+            </a>
+
+
+            <!-- Chicken mural -->
+
+            <a href="individual-artworks/chicken.html"
+               class="artwork-card">
+
+                <img src="assets/pictures/chicken-picture.png"
+                     alt="Chicken mural">
+
+            </a>
+
+
+            <!-- Fighting Roosters -->
+
+            <a href="individual-artworks/rooster.html"
+               class="artwork-card artwork-card--rooster">
+
+                <img src="assets/pictures/fightingroosterpic.jpg"
+                     alt="Fighting Roosters mural">
+
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- ====================================== -->
+    <!-- INTERACTIVE MAP                        -->
+    <!-- ====================================== -->
+
+    <section class="map-section">
+
+        <div class="map-preview">
+
+            <img src="assets/icons/map.png"
+                 alt="Map of Silkeborg"
+                 class="map-image icon-light">
+
+            <img src="assets/icons/map-white.png"
+                 alt="Map of Silkeborg"
+                 class="map-image icon-dark">
+
+        </div>
+
+        <div class="map-content">
+
+            <h2>Explore the Interactive Map</h2>
+
+            <p>
+                Find the bird-themed artworks and see
+                them in their real locations.
+            </p>
+
+            <a href="map.html"
+               class="map-button"
+               aria-label="Explore the interactive map">
+                <img src="assets/icons/chevron-right-white.png" alt="">
+            </a>
+
+        </div>
+
+    </section>
+
+</main>
+
 </body>
+
 </html>
