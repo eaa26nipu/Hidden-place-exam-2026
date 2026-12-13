@@ -1,61 +1,86 @@
 <header class="cm-header">
 
-    <!-- Logo -->
+    <!-- LOGO -->
+
     <a href="index.html" class="cm-header__brand">
+
         <img src="assets/icons/bird 3.png"
-             alt="Bird Art Silkeborg - Home"
+             alt=""
              class="cm-header__logo icon-light">
+
         <img src="assets/icons/bird 3-white.png"
              alt=""
              class="cm-header__logo icon-dark">
-        <span class="cm-header__title">Bird Street Art<br>in Silkeborg</span>
+
+        <div class="logo-text">
+            <strong>Bird Street Art</strong>
+            <span>in Silkeborg</span>
+        </div>
+
     </a>
 
-    <!-- Navigation -->
+
+    <!-- DESKTOP NAVIGATION -->
+
     <nav class="cm-header__nav">
+
         <ul>
             <li><a href="index.html">Home</a></li>
+
             <li><a href="overallart.html">Artworks</a></li>
+
             <li><a href="maps.html">Interactive Map</a></li>
         </ul>
+
     </nav>
 
-    <!-- Header buttons -->
+
+    <!-- DESKTOP BUTTONS -->
+
     <div class="cm-header__buttons">
 
-        <!-- Random artwork button -->
+        <!-- Random artwork -->
+
         <button id="random-artwork-button"
-        aria-label="Fly to a random artwork">
+                class="cm-header__random-artwork random-button"
+                type="button"
+                aria-label="Discover a random artwork">
 
-    <img src="assets/icons/dice-light.png"
-         alt=""
-         class="cm-header__icon icon-light">
+            <img src="assets/icons/random-dice.png"
+                 alt=""
+                 class="cm-header__icon icon-light">
 
-    <img src="assets/icons/dice-dark.png"
-         alt=""
-         class="cm-header__icon icon-dark">
+            <img src="assets/icons/random-dice.png"
+                 alt=""
+                 class="cm-header__icon icon-dark">
 
-    <span class="dice-tooltip" aria-hidden="true">
-        Fly to a random artwork
-    </span>
+            <span>Discover a random artwork</span>
 
-</button>
+        </button>
+
 
         <!-- Language -->
-        <button class="cm-header__language"
-                type="button"
+
+        <button class="language-button"
                 aria-label="Language: English">
+
             <img src="assets/icons/globe.png"
                  alt=""
                  class="cm-header__icon icon-light">
+
             <img src="assets/icons/globe-white.png"
                  alt=""
                  class="cm-header__icon icon-dark">
+
             <span>EN</span>
+
         </button>
 
-        <!-- Theme switch -->
+
+        <!-- Light / Dark mode -->
+
         <button id="theme-switch-button"
+                class="theme-button"
                 aria-label="Switch to dark mode">
 
             <img src="assets/icons/moon.png"
@@ -69,5 +94,86 @@
         </button>
 
     </div>
+
+
+    <!-- MOBILE BURGER BUTTON -->
+
+    <button id="menu-button"
+            aria-label="Open menu"
+            aria-expanded="false"
+            aria-controls="mobile-menu">
+
+        <img src="assets/icons/burger-menu-black.png"
+             alt=""
+             class="cm-header__icon icon-light">
+
+        <img src="assets/icons/burger-menu-white.png"
+             alt=""
+             class="cm-header__icon icon-dark">
+
+    </button>
+
+
+    <!-- MOBILE DROPDOWN MENU -->
+
+    <nav class="mobile-menu" id="mobile-menu">
+
+        <!-- Navigation links -->
+
+        <div class="mobile-menu-links">
+
+            <a href="index.html">Home</a>
+
+            <a href="maps.html">Interactive Map</a>
+
+            <a href="overallart.html">Artworks</a>
+
+        </div>
+
+
+        <!-- Language and theme buttons -->
+
+        <div class="mobile-menu-settings">
+
+            <button class="mobile-language-button"
+                    aria-label="Language: English">
+
+                <img src="assets/icons/globe-white.png"
+                     alt="">
+
+                <span>EN</span>
+
+            </button>
+
+
+            <button class="theme-button mobile-theme-button"
+                    aria-label="Switch to dark mode">
+
+                <img src="assets/icons/moon.png"
+                     alt=""
+                     class="icon-light">
+
+                <img src="assets/icons/sun.png"
+                     alt=""
+                     class="icon-dark">
+
+            </button>
+
+        </div>
+
+
+        <!-- Random artwork label -->
+
+        <button class="random-button mobile-random-button"
+                type="button"
+                aria-label="Discover a random artwork">
+
+            <img src="assets/icons/random-dice.png"
+                 alt="">
+
+            <span>Discover a random artwork</span>
+        </button>
+
+    </nav>
 
 </header>

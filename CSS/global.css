@@ -50,7 +50,14 @@
     --header-padding: 16px 48px;
     --header-logo-size: 150px;
     --header-nav-gap: 32px;
-    --header-button-gap: 64px;
+    --header-button-gap: 24px;
+
+    /* Mobile dropdown colours */
+    --menu-background: #FFFFFF;
+    --menu-text: #234348;
+    --menu-button-background: #037A78;
+    --menu-button-text: #FFFFFF;
+    --menu-divider: #D1DDD8;
 }
 
 
@@ -69,6 +76,12 @@
 
     /* Dark mode header */
     --color-header: #132E32;
+
+    /* Dark mode mobile dropdown */
+    --menu-background: #037A78;
+    --menu-text: #FFFFFF;
+    --menu-button-background: #132E32;
+    --menu-divider: #73C9C0;
 }
 
 
@@ -98,9 +111,9 @@
         --icon-size: 24px;
 
         /* Phone header */
-        --header-height: 90px;
+        --header-height: 70px;
         --header-padding: 8px 16px;
-        --header-logo-size: 100px;
+        --header-logo-size: 45px;
         --header-nav-gap: 16px;
         --header-button-gap: 8px;
     }
@@ -199,6 +212,7 @@ p {
     justify-content: space-between;
     padding: var(--header-padding);
     position: relative;
+    z-index: 1100;
 }
 
 
@@ -208,7 +222,7 @@ p {
 
 .cm-header__logo {
     width: auto;
-    height: 70px;
+    height: 58px;
     max-width: var(--header-logo-size);
     object-fit: contain;
     display: block;
@@ -234,7 +248,14 @@ p {
 /* HEADER - NAVIGATION                    */
 /* ====================================== */
 
+.cm-header__nav {
+    flex: 1;
+    min-width: 0;
+    margin: 0 24px;
+}
+
 .cm-header__nav ul {
+    justify-content: space-evenly;
     display: flex;
     align-items: center;
     gap: var(--header-nav-gap);
@@ -247,7 +268,8 @@ p {
     font-size: var(--font-size-h2);
     font-weight: var(--font-bold);
     text-decoration: none;
-    padding: 200px;
+    padding: 8px;
+    white-space: nowrap;
 }
 
 .cm-header__nav a:hover {
@@ -287,15 +309,41 @@ p {
     object-fit: contain;
 }
 
-#random-artwork-button .cm-header__icon {
-    width: 50px;
+.cm-header__random-artwork .cm-header__icon {
+    width: 40px;
     height: 40px;
 }
 
+.cm-header__random-artwork {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px;
+    color: var(--color-text);
+    white-space: nowrap;
+}
+
+.cm-header__random-artwork span {
+    font-family: var(--font-body);
+    font-size: var(--font-size-body);
+    font-weight: var(--font-bold);
+    color: #000000;
+}
+
+:root.dark .cm-header__random-artwork .cm-header__icon {
+    filter: brightness(0) invert(1);
+}
+
+:root.dark .cm-header__random-artwork span {
+    color: #FFFFFF;
+}
+
+.language-button,
 .cm-header__language {
     gap: 6px;
 }
 
+.language-button span,
 .cm-header__language span {
     font-family: var(--font-body);
     font-size: var(--font-size-body);
@@ -303,6 +351,7 @@ p {
     color: #000000;
 }
 
+:root.dark .language-button span,
 :root.dark .cm-header__language span {
     color: #FFFFFF;
 }
@@ -332,93 +381,6 @@ p {
 :root.dark .icon-dark {
     display: block;
 }
-/* ====================================== */
-/* RANDOM ARTWORK - HOVER TOOLTIP         */
-/* ====================================== */
-
-#random-artwork-button {
-    position: relative;
-}
-
-
-/* Tooltip box */
-
-.dice-tooltip {
-    position: absolute;
-
-    top: calc(100% + 15px);
-    left: 50%;
-
-    transform: translateX(-50%);
-
-    padding: 14px 18px 20px;
-
-    background-color: var(--color-background);
-    color: var(--color-text);
-
-    font-family: var(--font-heading);
-    font-size: 14px;
-    font-weight: var(--font-bold);
-
-    white-space: nowrap;
-    border-radius: var(--border-radius);
-
-    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
-
-    opacity: 0;
-    visibility: hidden;
-
-    transition: opacity 0.2s ease;
-
-    pointer-events: none;
-    z-index: 200;
-}
-
-
-/* Upward-pointing triangle */
-
-.dice-tooltip::before {
-    content: "";
-    position: absolute;
-
-    bottom: 100%;
-    left: 50%;
-
-    transform: translateX(-50%);
-
-    border-left: 12px solid transparent;
-    border-right: 12px solid transparent;
-    border-bottom: 12px solid var(--color-background);
-}
-
-
-/* Yellow decorative underline */
-
-.dice-tooltip::after {
-    content: "";
-    position: absolute;
-
-    bottom: 9px;
-    left: 50%;
-
-    transform: translateX(-50%);
-
-    width: 75px;
-    height: 6px;
-
-    border-top: 3px solid var(--color-accent);
-    border-radius: 50%;
-}
-
-
-/* Show tooltip on hover and keyboard focus */
-
-#random-artwork-button:hover .dice-tooltip,
-#random-artwork-button:focus-visible .dice-tooltip {
-    opacity: 1;
-    visibility: visible;
-}
-
 /* ====================================== */
 /* KEYBOARD ACCESSIBILITY                 */
 /* ====================================== */
@@ -557,4 +519,178 @@ button:focus-visible {
 .widget-summary:focus-visible {
     outline: 2px solid var(--color-text);
     outline-offset: 4px;
+}
+
+/* ====================================== */
+/* HEADER - LOGO TEXT                     */
+/* ====================================== */
+
+.logo-text {
+    display: flex;
+    flex-direction: column;
+    font-family: var(--font-body);
+    font-size: 20px;
+    line-height: 1.2;
+}
+
+/* ====================================== */
+/* MOBILE BURGER BUTTON                   */
+/* ====================================== */
+
+#menu-button {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    padding: 8px;
+    min-width: 44px;
+    min-height: 44px;
+}
+
+#menu-button img {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+}
+
+/* ====================================== */
+/* MOBILE DROPDOWN MENU                   */
+/* ====================================== */
+
+.mobile-menu {
+    display: none;
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 16px;
+    width: 240px;
+    max-width: calc(100vw - 32px);
+    max-height: calc(100vh - var(--header-height) - 24px);
+    overflow-y: auto;
+    padding: 10px;
+    background-color: var(--menu-background);
+    border-radius: var(--border-radius);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    z-index: 1101;
+}
+
+.mobile-menu-links {
+    display: flex;
+    flex-direction: column;
+}
+
+.mobile-menu-links a {
+    display: block;
+    padding: 12px 8px;
+    text-align: center;
+    font-family: var(--font-body);
+    font-size: var(--font-size-body);
+    font-weight: var(--font-bold);
+    color: var(--menu-text);
+    border-top: 1px solid var(--menu-divider);
+}
+
+.mobile-menu-links a:last-child {
+    border-bottom: 1px solid var(--menu-divider);
+}
+
+.mobile-menu-links a:hover {
+    text-decoration: underline;
+}
+
+/* Language and theme buttons */
+.mobile-menu-settings {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.mobile-menu-settings button,
+.mobile-random-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 8px;
+    background-color: var(--menu-button-background);
+    color: var(--menu-button-text);
+    border: none;
+    border-radius: var(--border-radius);
+    font-family: var(--font-body);
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.mobile-menu-settings img {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+}
+
+.mobile-theme-button img,
+.mobile-random-button img {
+    filter: brightness(0) invert(1);
+}
+
+/* Random artwork button */
+.mobile-random-button {
+    width: 100%;
+    min-height: 48px;
+    font-weight: var(--font-bold);
+}
+
+.mobile-random-button img {
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+}
+
+.mobile-menu button:hover {
+    opacity: 0.85;
+}
+
+.mobile-menu button:focus-visible {
+    outline-color: var(--menu-text);
+}
+
+/* ====================================== */
+/* RESPONSIVE HEADER - TABLET AND PHONE   */
+/* ====================================== */
+
+@media screen and (max-width: 1023px) {
+    .cm-header__nav,
+    .cm-header__buttons {
+        display: none;
+    }
+
+    #menu-button {
+        display: flex;
+    }
+
+    .mobile-menu.open {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+}
+
+/* ====================================== */
+/* RESPONSIVE HEADER - PHONE              */
+/* ====================================== */
+
+@media screen and (max-width: 767px) {
+    .cm-header__brand {
+        gap: 8px;
+    }
+
+    .cm-header__logo {
+        width: var(--header-logo-size);
+        height: 45px;
+    }
+
+    .logo-text,
+    .cm-header__title {
+        font-size: 15px;
+    }
 }

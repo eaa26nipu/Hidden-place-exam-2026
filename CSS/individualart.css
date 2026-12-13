@@ -1,4 +1,140 @@
 /* ====================================== */
+/* INDIVIDUAL ARTWORK LAYOUT              */
+/* ====================================== */
+
+.individual-artwork {
+    display: flex;
+    flex-direction: column;
+    gap: 64px;
+    width: 100%;
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 48px;
+}
+
+.artwork-container {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    align-items: center;
+    gap: 40px;
+}
+
+.artwork-image {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1.4 / 1;
+    object-fit: cover;
+    border-radius: var(--border-radius);
+}
+
+.artwork-information,
+.artist-information {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 0;
+}
+
+.artwork-information h1 {
+    font-size: clamp(32px, 4vw, 56px);
+    line-height: 1.15;
+}
+
+.artwork-description,
+.artist-description {
+    line-height: 1.6;
+}
+
+.artwork-details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+}
+
+.artwork-details p {
+    margin: 0;
+}
+
+.location-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    align-self: flex-start;
+    gap: 12px;
+    padding: 10px 18px;
+    color: #FFFFFF;
+    background-color: var(--color-primary);
+    border-radius: var(--border-radius);
+    font-weight: var(--font-bold);
+}
+
+.location-button:hover {
+    opacity: 0.85;
+}
+
+.artist-container h2 {
+    margin-bottom: 20px;
+}
+
+.artist-content {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    align-items: center;
+    gap: 32px;
+}
+
+.artist-image {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: var(--border-radius);
+}
+
+.artist-information h3 {
+    margin: 0;
+}
+
+.artist-information .widget {
+    margin-top: 0;
+}
+
+
+/* ====================================== */
+/* RESPONSIVE ARTWORK LAYOUT              */
+/* ====================================== */
+
+@media screen and (max-width: 767px) {
+    .individual-artwork {
+        gap: 40px;
+        padding: 24px var(--page-padding) 48px;
+    }
+
+    .artwork-container,
+    .artist-content {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .artwork-information {
+        gap: 16px;
+    }
+
+    .artwork-information h1 {
+        font-size: var(--font-size-h1);
+    }
+
+    .artist-container h2 {
+        margin-bottom: 16px;
+    }
+
+    .artist-image {
+        max-width: 480px;
+    }
+}
+
+
+/* ====================================== */
 /* READ MORE - DROPDOWN                   */
 /* ====================================== */
 

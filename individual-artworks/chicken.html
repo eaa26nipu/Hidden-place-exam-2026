@@ -33,10 +33,10 @@
             </ul>
         </nav>
         <div class="cm-header__buttons">
-            <button id="random-artwork-button" type="button" aria-label="Discover a random artwork">
-                <img src="../assets/icons/dice-light.png" alt="" class="cm-header__icon icon-light">
-                <img src="../assets/icons/dice-dark.png" alt="" class="cm-header__icon icon-dark">
-                <span class="dice-tooltip" aria-hidden="true">Discover a random artwork</span>
+            <button id="random-artwork-button" class="cm-header__random-artwork random-button" type="button" aria-label="Discover a random artwork">
+                <img src="../assets/icons/random-dice.png" alt="" class="cm-header__icon icon-light">
+                <img src="../assets/icons/random-dice.png" alt="" class="cm-header__icon icon-dark">
+                <span>Discover a random artwork</span>
             </button>
             <button class="cm-header__language" type="button" aria-label="Language: English">
                 <img src="../assets/icons/globe.png" alt="" class="cm-header__icon icon-light">
@@ -48,6 +48,31 @@
                 <img src="../assets/icons/sun.png" alt="" class="cm-header__icon icon-dark">
             </button>
         </div>
+        <button id="menu-button" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+            <img src="../assets/icons/burger-menu-black.png" alt="" class="cm-header__icon icon-light">
+            <img src="../assets/icons/burger-menu-white.png" alt="" class="cm-header__icon icon-dark">
+        </button>
+        <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation">
+            <div class="mobile-menu-links">
+                <a href="../index.html">Home</a>
+                <a href="../maps.html">Interactive Map</a>
+                <a href="../overallart.html">Artworks</a>
+            </div>
+            <div class="mobile-menu-settings">
+                <button class="mobile-language-button" type="button" aria-label="Language: English">
+                    <img src="../assets/icons/globe-white.png" alt="">
+                    <span>EN</span>
+                </button>
+                <button class="theme-button mobile-theme-button" type="button" aria-label="Switch to dark mode">
+                    <img src="../assets/icons/moon.png" alt="" class="icon-light">
+                    <img src="../assets/icons/sun.png" alt="" class="icon-dark">
+                </button>
+            </div>
+            <button class="random-button mobile-random-button" type="button" aria-label="Discover a random artwork">
+                <img src="../assets/icons/random-dice.png" alt="">
+                <span>Discover a random artwork</span>
+            </button>
+        </nav>
     </header>
 
     <main class="individual-artwork">
@@ -58,13 +83,13 @@
 
         <section class="artwork-container">
 
-            <h1>I rather be a Chicken than a Cow-ard</h1>
-
-         <img src="../assets/pictures/chicken-picture.png"
-     alt="I rather be a Chicken than a Cow-ard mural"
-     class="artwork-image">
+            <img src="../assets/pictures/chicken-picture.png"
+                 alt="I rather be a Chicken than a Cow-ard mural"
+                 class="artwork-image">
 
             <div class="artwork-information">
+
+                <h1>I rather be a Chicken than a Cow-ard</h1>
 
                 <p class="artwork-description">
                     Playful, unusual and full of personality, this
@@ -146,95 +171,104 @@
 
         <section class="artist-container">
 
-            <h2>Artist</h2>
+            <div class="artist-content">
 
-            <h3>Ruddi Breinholdt</h3>
+                <img src="../assets/pictures/artist-ruddi.png"
+                     alt="Ruddi Breinholdt skateboarding"
+                     class="artist-image">
 
-            <p class="artist-description">
-                Ruddi Breinholdt (born in 1974) is a street artist,
-                graphic designer, and art director. He developed
-                an interest in drawing from an early age and began
-                experimenting with spray paint in 1985, discovering
-                the possibility of bringing his drawings to life
-                on a much larger scale.
-            </p>
+                <div class="artist-information">
 
+                    <h3>Ruddi Breinholdt</h3>
 
-            <!-- ====================================== -->
-            <!-- ARTIST READ MORE                       -->
-            <!-- ====================================== -->
-
-            <details class="widget">
-
-                <summary class="widget-summary">
-
-                    <span class="read-more">Read more</span>
-
-                    <span class="read-less">Read less</span>
-
-                    <span class="arrow" aria-hidden="true"></span>
-
-                </summary>
-
-                <div class="dropdown-content">
-
-                    <p>
-                        Breinholdt's artistic style is strongly
-                        influenced by skateboarding culture,
-                        skateboard graphics, comic books, animated
-                        films, and the work of other street artists.
+                    <p class="artist-description">
+                        Ruddi Breinholdt (born in 1974) is a street artist,
+                        graphic designer, and art director. He developed
+                        an interest in drawing from an early age and began
+                        experimenting with spray paint in 1985, discovering
+                        the possibility of bringing his drawings to life
+                        on a much larger scale.
                     </p>
 
-                    <p>
-                        He has painted in numerous skate parks
-                        across Denmark, combining his passion for
-                        skateboarding with graffiti art. His work
-                        is characterised by cartoon-like characters
-                        and bold black outlines, creating a
-                        distinctive visual style that combines
-                        elements of comic book illustration and
-                        graffiti.
-                    </p>
 
-                    <p>
-                        Rather than traditional graffiti lettering,
-                        he specialises in character-based artwork.
-                    </p>
+                    <!-- ====================================== -->
+                    <!-- ARTIST READ MORE                       -->
+                    <!-- ====================================== -->
 
-                    <p>
-                        Alongside his artistic practice, Breinholdt
-                        is a trained art director and graphic designer.
-                        He ran his own advertising agency for 20 years
-                        and has worked with graphic identities and
-                        branding for more than 30 years.
-                    </p>
+                    <details class="widget">
 
-                    <p>
-                        One of his murals, <em>I'd Rather...</em>,
-                        located in Mejerigården in Silkeborg,
-                        combines humour, visual storytelling,
-                        and wordplay.
-                    </p>
+                        <summary class="widget-summary">
 
-                    <p>
-                        The original concept was developed during
-                        Inktober, an annual drawing challenge,
-                        where the word "chicken" inspired the
-                        initial illustration.
-                    </p>
+                            <span class="read-more">Read more</span>
 
-                    <p>
-                        The mural also draws inspiration from its
-                        surroundings and the area's historical
-                        association with dairy, incorporating
-                        a playful contrast between chickens
-                        and cowardice.
-                    </p>
+                            <span class="read-less">Read less</span>
+
+                            <span class="arrow" aria-hidden="true"></span>
+
+                        </summary>
+
+                        <div class="dropdown-content">
+
+                            <p>
+                                Breinholdt's artistic style is strongly
+                                influenced by skateboarding culture,
+                                skateboard graphics, comic books, animated
+                                films, and the work of other street artists.
+                            </p>
+
+                            <p>
+                                He has painted in numerous skate parks
+                                across Denmark, combining his passion for
+                                skateboarding with graffiti art. His work
+                                is characterised by cartoon-like characters
+                                and bold black outlines, creating a
+                                distinctive visual style that combines
+                                elements of comic book illustration and
+                                graffiti.
+                            </p>
+
+                            <p>
+                                Rather than traditional graffiti lettering,
+                                he specialises in character-based artwork.
+                            </p>
+
+                            <p>
+                                Alongside his artistic practice, Breinholdt
+                                is a trained art director and graphic designer.
+                                He ran his own advertising agency for 20 years
+                                and has worked with graphic identities and
+                                branding for more than 30 years.
+                            </p>
+
+                            <p>
+                                One of his murals, <em>I'd Rather...</em>,
+                                located in Mejerigården in Silkeborg,
+                                combines humour, visual storytelling,
+                                and wordplay.
+                            </p>
+
+                            <p>
+                                The original concept was developed during
+                                Inktober, an annual drawing challenge,
+                                where the word "chicken" inspired the
+                                initial illustration.
+                            </p>
+
+                            <p>
+                                The mural also draws inspiration from its
+                                surroundings and the area's historical
+                                association with dairy, incorporating
+                                a playful contrast between chickens
+                                and cowardice.
+                            </p>
+
+                        </div>
+
+                    </details>
 
                 </div>
 
-            </details>
-
+            </div>
         </section>
 
     </main>

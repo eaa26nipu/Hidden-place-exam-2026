@@ -175,6 +175,12 @@ body.overallart-page {
     margin: 32px 0 24px;
 }
 
+@media screen and (min-width: 768px) {
+    .artwork-widget--chicken .widget-divider {
+        margin-top: 16px;
+    }
+}
+
 
 /* ====================================== */
 /* ARTIST INFORMATION                     */
