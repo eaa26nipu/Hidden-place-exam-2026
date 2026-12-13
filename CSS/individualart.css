@@ -1,199 +1,405 @@
 /* ====================================== */
-/* INDIVIDUAL ARTWORK LAYOUT              */
+/* LIGHT MODE - WIDGET COLOURS            */
+/* ====================================== */
+
+:root {
+    --individual-page-bg: #FFFFFF;
+
+    --artwork-widget-bg: #C4D7D8;
+    --artist-widget-bg: #80A5A0;
+
+    --individual-text: #132E32;
+
+    --location-button-bg: #037A78;
+    --location-button-text: #FFFFFF;
+
+    --individual-section-gap: 48px;
+}
+
+
+/* ====================================== */
+/* DARK MODE - WIDGET COLOURS             */
+/* ====================================== */
+
+:root.dark {
+    --individual-page-bg: #456B71;
+
+    --artwork-widget-bg: #234348;
+    --artist-widget-bg: #132E32;
+
+    --individual-text: #FFFFFF;
+
+    --location-button-bg: #037A78;
+    --location-button-text: #FFFFFF;
+}
+
+html,
+body,
+.individual-artwork {
+    background-color: var(--individual-page-bg);
+}
+
+
+/* ====================================== */
+/* INDIVIDUAL ARTWORK PAGE                */
 /* ====================================== */
 
 .individual-artwork {
+    width: 100%;
+    max-width: var(--max-width-desktop);
+    min-height: calc(100vh - var(--header-height));
+
+    margin: 0 auto;
+
     display: flex;
     flex-direction: column;
-    gap: 64px;
-    width: 100%;
-    max-width: var(--max-width);
-    margin: 0 auto;
-    padding: 48px;
+
+    gap: var(--individual-section-gap);
+
+    padding-bottom: 0;
 }
+
+
+/* ====================================== */
+/* SHARED WIDGET LAYOUT                   */
+/* ====================================== */
+
+.artwork-container,
+.artist-container {
+    display: grid;
+
+    grid-template-columns: minmax(0, 42fr) minmax(0, 58fr);
+    column-gap: 67px;
+
+    width: 100%;
+
+    min-height: 0;
+    align-items: stretch;
+
+    color: var(--individual-text);
+}
+
+
+/* ====================================== */
+/* ARTWORK WIDGET                         */
+/* ====================================== */
 
 .artwork-container {
-    display: grid;
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
-    align-items: center;
-    gap: 40px;
+    height: auto;
+    min-height: 596px;
+    grid-template-rows: 596px auto;
+    background-color: var(--artwork-widget-bg);
 }
 
-.artwork-image {
-    display: block;
-    width: 100%;
-    aspect-ratio: 1.4 / 1;
-    object-fit: cover;
-    border-radius: var(--border-radius);
+
+/* ====================================== */
+/* ARTIST WIDGET                          */
+/* ====================================== */
+
+.artist-container {
+    height: auto;
+    min-height: 338px;
+    grid-template-rows: 338px auto;
+    margin-top: auto;
+    background-color: var(--artist-widget-bg);
 }
+
+
+/* ====================================== */
+/* ARTWORK AND ARTIST IMAGES              */
+/* ====================================== */
+
+.artwork-image,
+.artist-image {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+    contain: size;
+
+    min-height: 0;
+    max-height: none;
+    align-self: start;
+    object-position: center;
+
+    object-fit: cover;
+}
+
+.artwork-image,
+.artist-image {
+    grid-column: 1;
+    grid-row: 1;
+}
+
+
+/* ====================================== */
+/* INFORMATION CONTAINERS                 */
+/* ====================================== */
 
 .artwork-information,
 .artist-information {
+    grid-column: 2;
+    grid-row: 1;
+
     display: flex;
     flex-direction: column;
-    gap: 20px;
+
     min-width: 0;
+
+    padding: 32px 32px 24px 0;
+
+    gap: 16px;
 }
+
+
+/* ====================================== */
+/* ARTWORK TITLE                          */
+/* ====================================== */
 
 .artwork-information h1 {
-    font-size: clamp(32px, 4vw, 56px);
-    line-height: 1.15;
+    font-family: var(--font-body);
+
+    font-size: 48px;
+    font-weight: var(--font-medium);
+
+    line-height: 1.2;
 }
 
-.artwork-description,
-.artist-description {
-    line-height: 1.6;
+
+/* ====================================== */
+/* ARTIST NAME                            */
+/* ====================================== */
+
+.artist-information h2
+{
+    font-family: var(--font-body);
+
+    font-size: 48px;
+    font-weight: var(--font-medium);
+
+    line-height: 1.3;
 }
+.artist-information h3 {
+    font-family: var(--font-body);
+
+    font-size: 32px;
+    font-weight: var(--font-medium);
+
+    line-height: 1.3;
+}
+
+
+/* ====================================== */
+/* DESCRIPTIONS                           */
+/* ====================================== */
+
+.artwork-description
+{
+    font-family: var(--font-body);
+
+    font-size: 36px;
+
+    line-height: 1.6;
+
+    color: var(--individual-text);
+}
+.artist-description
+{
+    font-family: var(--font-body);
+
+    font-size: 24px;
+
+    line-height: 1.6;
+
+    color: var(--individual-text);
+}
+
+
+/* ====================================== */
+/* ARTWORK DETAILS                        */
+/* ====================================== */
 
 .artwork-details {
     display: flex;
-    flex-wrap: wrap;
-    gap: 12px 24px;
+    flex-direction: column;
+
+    gap: 4px;
 }
 
 .artwork-details p {
-    margin: 0;
+    font-size: 36px;
+    line-height: 1.5;
 }
+
+
+/* ====================================== */
+/* ARTIST DETAILS                         */
+/* ====================================== */
+
+.artist-information ul {
+    padding-left: 20px;
+
+    list-style-type: disc;
+
+    line-height: 1.6;
+}
+
+.artist-information li {
+    margin-bottom: 8px;
+}
+
+
+/* ====================================== */
+/* LOCATION BUTTON                        */
+/* ====================================== */
 
 .location-button {
     display: inline-flex;
+
     align-items: center;
     justify-content: center;
+
     align-self: flex-start;
+
     gap: 12px;
-    padding: 10px 18px;
-    color: #FFFFFF;
-    background-color: var(--color-primary);
+
+    box-sizing: border-box;
+    width: 259px;
+    height: 60px;
+    min-width: 259px;
+    min-height: 60px;
+
+    padding: 5px 20px;
+
+    background-color: var(--location-button-bg);
+    color: var(--location-button-text);
+
+    border: none;
     border-radius: var(--border-radius);
+
+    font-family: var(--font-body);
+    font-size: 32px;
     font-weight: var(--font-bold);
+
+    text-decoration: none;
+
+    cursor: pointer;
+
+    transition: opacity 0.2s ease;
+}
+
+.location-button img {
+    width: 50px;
+    height: 50px;
+
+    object-fit: contain;
+
+    filter: brightness(0) invert(1);
 }
 
 .location-button:hover {
-    opacity: 0.85;
+    opacity: 0.8;
 }
 
-.artist-container h2 {
-    margin-bottom: 20px;
-}
-
-.artist-content {
-    display: grid;
-    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-    align-items: center;
-    gap: 32px;
-}
-
-.artist-image {
-    display: block;
-    width: 100%;
-    aspect-ratio: 4 / 3;
-    object-fit: cover;
-    border-radius: var(--border-radius);
-}
-
-.artist-information h3 {
-    margin: 0;
-}
-
-.artist-information .widget {
-    margin-top: 0;
-}
-
-
-/* ====================================== */
-/* RESPONSIVE ARTWORK LAYOUT              */
-/* ====================================== */
-
-@media screen and (max-width: 767px) {
-    .individual-artwork {
-        gap: 40px;
-        padding: 24px var(--page-padding) 48px;
-    }
-
-    .artwork-container,
-    .artist-content {
-        grid-template-columns: 1fr;
-        gap: 20px;
-    }
-
-    .artwork-information {
-        gap: 16px;
-    }
-
-    .artwork-information h1 {
-        font-size: var(--font-size-h1);
-    }
-
-    .artist-container h2 {
-        margin-bottom: 16px;
-    }
-
-    .artist-image {
-        max-width: 480px;
-    }
-}
-
-
-/* ====================================== */
-/* READ MORE - DROPDOWN                   */
-/* ====================================== */
-
-.widget {
-    width: 100%;
-    margin-top: 16px;
-    background-color: transparent;
-    color: var(--color-text);
-}
-
-
-/* ====================================== */
-/* DROPDOWN SUMMARY                       */
-/* ====================================== */
-
-.widget-summary {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    gap: 10px;
-    width: fit-content;
-    margin-left: auto;
-    font-family: var(--font-body);
-    font-size: var(--font-size-body);
-    font-weight: var(--font-medium);
-    color: var(--color-text);
-    cursor: pointer;
-    list-style: none;
-    background-color: transparent;
-}
-
-/* Remove the default browser arrow */
-
-.widget-summary::-webkit-details-marker {
+.location-button--between {
     display: none;
 }
 
 
 /* ====================================== */
-/* READ MORE / READ LESS                  */
+/* LOCATION AND READ MORE ROW             */
 /* ====================================== */
 
-/* Closed dropdown */
+.artwork-actions {
+    display: contents;
+}
 
-.widget:not([open]) .read-more {
+
+/* ====================================== */
+/* READ MORE / READ LESS WIDGET           */
+/* ====================================== */
+
+.individual-artwork .widget {
+    display: contents;
+}
+
+
+/* ====================================== */
+/* READ MORE ALIGNMENT                    */
+/* ====================================== */
+
+.individual-artwork .widget-summary {
+    display: flex;
+
+    align-items: center;
+    justify-content: flex-end;
+
+    gap: 10px;
+
+    width: max-content;
+
+    padding: 8px 0;
+
+    background: transparent;
+
+    font-family: var(--font-body);
+    font-size: 16px;
+    min-height: 44px;
+
+    color: var(--individual-text);
+
+    list-style: none;
+
+    cursor: pointer;
+}
+
+.individual-artwork .widget-summary {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: end;
+    justify-self: end;
+    margin-right: 10px;
+}
+
+.artwork-actions .location-button {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: end;
+    justify-self: start;
+}
+
+
+/* Remove default browser arrow */
+
+.individual-artwork .widget-summary::-webkit-details-marker {
+    display: none;
+}
+
+.individual-artwork .widget-summary::marker {
+    content: "";
+}
+
+
+/* ====================================== */
+/* READ MORE / READ LESS TEXT             */
+/* ====================================== */
+
+.individual-artwork .widget .read-more {
     display: inline;
 }
 
-.widget:not([open]) .read-less {
+.individual-artwork .widget .read-less {
     display: none;
 }
 
-/* Open dropdown */
 
-.widget[open] .read-more {
+/* When dropdown is open */
+
+.individual-artwork .widget[open] .read-more {
     display: none;
 }
 
-.widget[open] .read-less {
+.individual-artwork .widget[open] .read-less {
     display: inline;
 }
 
@@ -202,64 +408,324 @@
 /* DROPDOWN ARROW                         */
 /* ====================================== */
 
-.widget .arrow {
-    display: grid;
-    width: 20px;
-    height: 20px;
-    place-items: center;
-    color: var(--color-text);
-    background-color: transparent;
+.individual-artwork .widget .arrow {
     position: static;
+
+    display: block;
+
+    width: 12px;
+    height: 12px;
+
+    background: transparent;
+
+    border: none;
+    border-radius: 0;
+
+    color: var(--individual-text);
 }
 
-.widget .arrow::before {
+.individual-artwork .widget .arrow::before {
     content: "";
+
+    display: block;
+
     width: 10px;
     height: 10px;
+
     border-right: 2px solid currentColor;
     border-bottom: 2px solid currentColor;
+
     transform: rotate(45deg);
+
     transition: transform 0.3s ease;
 }
 
-/* Rotate arrow when open */
 
-.widget[open] .arrow::before {
+/* Rotate arrow when opened */
+
+.individual-artwork .widget[open] .arrow::before {
     transform: rotate(225deg);
 }
 
 
 /* ====================================== */
-/* DROPDOWN CONTENT                       */
+/* EXPANDED DROPDOWN CONTENT              */
 /* ====================================== */
 
-.dropdown-content {
-    padding-top: 16px;
-    background-color: transparent;
-    color: var(--color-text);
+.individual-artwork .dropdown-content {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    width: calc(238.095238% + 67px);
+
+    background: transparent;
+
+    color: var(--individual-text);
+
+    padding: 16px 0 0;
+
     font-family: var(--font-body);
-    font-size: var(--font-size-body);
+    font-size: 24px;
+
     line-height: 1.6;
 }
 
-.dropdown-content p {
-    margin-bottom: 12px;
+.individual-artwork .dropdown-content p {
+    font-size: 24px;
+    line-height: 1.5;
+    margin-bottom: 16px;
 }
 
-.dropdown-content h2 {
+.individual-artwork .dropdown-content h2 {
     margin-bottom: 12px;
 }
 
 
 /* ====================================== */
-/* HOVER AND ACCESSIBILITY                */
+/* KEYBOARD ACCESSIBILITY                 */
 /* ====================================== */
 
-.widget-summary:hover {
-    text-decoration: underline;
-}
+.individual-artwork .widget-summary:focus-visible,
+.location-button:focus-visible {
+    outline: 2px solid var(--individual-text);
 
-.widget-summary:focus-visible {
-    outline: 2px solid var(--color-text);
     outline-offset: 4px;
+}
+
+
+/* ====================================== */
+/* RESPONSIVE - TABLET                    */
+/* ====================================== */
+
+@media screen and (max-width: 1023px) {
+
+    .individual-artwork {
+        gap: 32px;
+    }
+
+    .location-button--widget {
+        display: none;
+    }
+
+    .location-button--between {
+        display: inline-flex;
+        align-self: center;
+        margin-top: auto;
+        margin-bottom: auto;
+    }
+
+    .artwork-container,
+    .artist-container {
+        grid-template-columns: minmax(0, 42fr) minmax(0, 58fr);
+        height: auto;
+        min-height: 360px;
+        grid-template-rows: minmax(360px, auto) auto;
+    }
+
+    .artwork-image,
+    .artist-image,
+    .artwork-information,
+    .artist-information {
+        grid-row: 1;
+    }
+
+    .artist-container {
+        margin-top: 0;
+    }
+
+    .artwork-information,
+    .artist-information {
+        padding: 24px 24px 24px 0;
+
+        gap: 16px;
+    }
+
+    .artwork-information h1 {
+        font-size: 28px;
+    }
+
+    .artist-information h2,
+.artist-information h3 {
+        font-size: 24px;
+    }
+
+    .artwork-description,
+    .artist-description,
+    .artwork-details p,
+    .individual-artwork .dropdown-content p {
+        font-size: 18px;
+    }
+
+    .artwork-image,
+    .artist-image {
+        min-height: 0;
+        max-height: 360px;
+    }
+}
+
+@media screen and (min-width: 1024px) and (max-width: 1919px) {
+    .artwork-container {
+        height: auto;
+        min-height: 0;
+        grid-template-rows: clamp(420px, 31.0417vw, 596px) auto;
+    }
+
+    .artist-container {
+        height: auto;
+        min-height: 0;
+        grid-template-rows: clamp(280px, 17.6042vw, 338px) auto;
+    }
+}
+
+
+/* ====================================== */
+/* RESPONSIVE - PHONE                     */
+/* ====================================== */
+
+@media screen and (max-width: 767px) {
+
+    .individual-artwork {
+        gap: 24px;
+
+        padding-bottom: 24px;
+    }
+
+
+    /* Stack images above information */
+
+    .artwork-container,
+    .artist-container {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+        column-gap: 0;
+        min-height: 0;
+    }
+
+    .artwork-image,
+    .artist-image,
+    .artwork-information,
+    .artist-information {
+        grid-column: auto;
+        grid-row: auto;
+    }
+
+    .artwork-actions {
+        display: contents;
+    }
+
+    .individual-artwork .widget-summary {
+        grid-column: 1;
+        grid-row: auto;
+        justify-self: stretch;
+        width: 100%;
+        margin-bottom: 0;
+        margin-right: 0;
+    }
+
+    .artwork-actions .location-button {
+        grid-column: 1;
+        grid-row: auto;
+    }
+
+    .individual-artwork .dropdown-content {
+        grid-column: 1;
+        grid-row: auto;
+        width: 100%;
+    }
+
+    /* Phone images */
+
+    .artwork-image,
+    .artist-image {
+        width: 100%;
+        height: auto;
+        contain: none;
+
+        min-height: 0;
+
+        max-height: 300px;
+        aspect-ratio: 4 / 3;
+
+        object-fit: cover;
+    }
+
+
+    /* Phone information */
+
+    .artwork-information,
+    .artist-information {
+        padding: 20px 16px;
+
+        gap: 12px;
+    }
+
+
+    /* Phone typography */
+
+    .artwork-information h1 {
+        font-size: 28px;
+    }
+
+    .artist-information h2,
+.artist-information h3 {
+        font-size: 24px;
+    }
+
+    .artwork-description,
+    .artist-description,
+    .artwork-details p,
+    .individual-artwork .dropdown-content p,
+    .individual-artwork .dropdown-content {
+        font-size: 16px;
+    }
+
+
+    .artwork-actions {
+        gap: 12px;
+        margin-top: 12px;
+    }
+
+    /* Phone location button */
+
+    .location-button {
+        width: 100%;
+        max-width: 259px;
+        height: 60px;
+        min-width: 0;
+        min-height: 60px;
+
+        padding: 5px 16px;
+
+        font-size: 32px;
+    }
+
+    .location-button img {
+        width: 50px;
+        height: 50px;
+    }
+
+
+    /* Phone dropdown */
+
+    .individual-artwork .widget-summary {
+        font-size: 12px;
+
+        min-height: 44px;
+    }
+
+    .individual-artwork .dropdown-content {
+        padding-top: 12px;
+    }
+}
+
+
+/* ====================================== */
+/* REDUCED MOTION                         */
+/* ====================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .individual-artwork .widget .arrow::before,
+    .location-button {
+        transition: none;
+    }
 }

@@ -392,6 +392,11 @@
     .hero-section {
         padding: 40px var(--page-padding);
         min-height: 420px;
+        background-image: url("../assets/pictures/phone-banner-light.png");
+    }
+
+    :root.dark .hero-section {
+        background-image: url("../assets/pictures/phone-banner-dark.png");
     }
 
     .hero-content {

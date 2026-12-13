@@ -4,7 +4,7 @@
 
 const root = document.documentElement;
 
-const themeButtons = document.querySelectorAll(".theme-button");
+const themeButtons = document.querySelectorAll(".theme-button, #theme-switch-button");
 
 
 // Set light or dark mode
